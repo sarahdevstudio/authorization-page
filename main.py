@@ -1,12 +1,30 @@
+import re
+
 #Username and password authorization
 
+def checkValidPassword(pasword):
+    
+    for i in range(3):
+                
+        password = input('Please Create a password\n1.Start with special character(!@#$%^&, between one to five characters)\n2.Ends from two to ten digits or characters: ') 
+
+        pattern = r'^[!@#$%^&]{1,5}[0-9|a-z|A-Z]{2,10}$'
+        
+        Isvalid = re.match(pattern,password)
+        
+        if(Isvalid):
+            break
+        else:
+            print('easy pass')
+            
 usernameList = ['sarah', 'amir', 'sogol']
 passwordList = ['123', '456', '789']
 #welcomo
 #1: sign up
 #2: login
 #3: list of user
-print('\t\t\t\t\tWelcome To My Application')
+#4: Exit
+print('\t\t\t\t\tWelcome To My Application \'sarah\' ....')
 
 while(True):
     
@@ -16,8 +34,12 @@ while(True):
     match options:
         case '1':  
 
-            username = input('Please create your Username: ')
-            password = input('Please Create a password: ')
+            username = input('Please create your Username: ')    
+            
+            password = input('Please Create a password\n1.Start with special character(!@#$%^&, between one to five characters)\n2.Ends from two to ten digits or characters: ') 
+                
+            checkValidPassword(password)
+
             password2 = input('Please add your password again: ')
 
             if password != password2:
@@ -31,7 +53,7 @@ while(True):
                         break
 
             else:
-                ('Password created!')
+                print('Password created!')
             
             if password2 == password:
                 usernameList.append(username)
@@ -39,7 +61,6 @@ while(True):
                 
         case '2':
             for x in range(3):
-
                 loginUser = input('Username: ')
                 loginPassword = input('Password: ')
                 
@@ -54,12 +75,23 @@ while(True):
                         if isChangePassword == 'N':
                             break
                         else:
-                            newPassword =  input('please enter the new password: ')
                             
-                            passwordList[indexUser] = newPassword
-                            
-                            # passwordList.remove(loginPassword)
-                            # passwordList.insert(indexUser,newPassword)
+                            for i in range(3):
+                                newPassword = input('Please Create the new password\n1.Start with special character(!@#$%^&, between one to five characters)\n2.Ends from two to ten digits or characters: ')
+                                
+                                pattern = r'^[!@#$%^&]{1,5}[0-9|a-z|A-Z]{2,10}$'
+                                    
+                                Isvalid = re.match(pattern,newPassword)
+                                    
+                                if(Isvalid):
+                                    print('New password is set')
+                                    passwordList[indexUser] = newPassword
+                                    break
+                                else:
+                                    print('easy pass')
+                                
+                                # passwordList.remove(loginPassword)
+                                # passwordList.insert(indexUser,newPassword)
                             
                     else:
                         print('Pasword is invalid! Please try again.')
@@ -77,4 +109,4 @@ while(True):
             break        
             
         case _:
-            print('your answer is invalid')   
+            print('your answer is invalid')
