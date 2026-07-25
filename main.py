@@ -2,7 +2,7 @@ import re
 
 #Username and password authorization
 
-def checkValidPassword(pasword):
+def checkValidPassword():
     
     for i in range(3):
                 
@@ -13,7 +13,7 @@ def checkValidPassword(pasword):
         Isvalid = re.match(pattern,password)
         
         if(Isvalid):
-            break
+            return password
         else:
             print('easy pass')
             
@@ -36,9 +36,9 @@ while(True):
 
             username = input('Please create your Username: ')    
             
-            password = input('Please Create a password\n1.Start with special character(!@#$%^&, between one to five characters)\n2.Ends from two to ten digits or characters: ') 
+            #password = input('Please Create a password\n1.Start with special character(!@#$%^&, between one to five characters)\n2.Ends from two to ten digits or characters: ') 
                 
-            checkValidPassword(password)
+            password = checkValidPassword()
 
             password2 = input('Please add your password again: ')
 
@@ -76,22 +76,24 @@ while(True):
                             break
                         else:
                             
-                            for i in range(3):
-                                newPassword = input('Please Create the new password\n1.Start with special character(!@#$%^&, between one to five characters)\n2.Ends from two to ten digits or characters: ')
+                            
+                            newPassword = checkValidPassword()
+                            # for i in range(3):
+                            #     newPassword = input('Please Create the new password\n1.Start with special character(!@#$%^&, between one to five characters)\n2.Ends from two to ten digits or characters: ')
                                 
-                                pattern = r'^[!@#$%^&]{1,5}[0-9|a-z|A-Z]{2,10}$'
+                            #     pattern = r'^[!@#$%^&]{1,5}[0-9|a-z|A-Z]{2,10}$'
                                     
-                                Isvalid = re.match(pattern,newPassword)
+                            #     Isvalid = re.match(pattern,newPassword)
                                     
-                                if(Isvalid):
-                                    print('New password is set')
-                                    passwordList[indexUser] = newPassword
-                                    break
-                                else:
-                                    print('easy pass')
+                            #     if(Isvalid):
+                            print('New password is set')
+                            passwordList[indexUser] = newPassword
+                            #         break
+                            #     else:
+                            #         print('easy pass')
                                 
-                                # passwordList.remove(loginPassword)
-                                # passwordList.insert(indexUser,newPassword)
+                            passwordList.remove(loginPassword)
+                            passwordList.insert(indexUser,newPassword)
                             
                     else:
                         print('Pasword is invalid! Please try again.')
