@@ -23,6 +23,8 @@ userInfo = [
     ['sogol','789']
 ]
 
+file = open("user.txt")
+
 
 #welcomo
 #1: sign up
@@ -89,9 +91,8 @@ while(True):
                 if foundUser == False:
                     print('password or username is invalid! Please try again.')
                                
-        case '3':
-            for user in userInfo:
-                print(f'{user[0]} : {user[1]}')
+        case '3':  
+            print(file.read())
              
         case '4':
             #exit
