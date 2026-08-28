@@ -16,15 +16,29 @@ def checkValidPassword():
             return password
         else:
             print('easy pass')
+            
+def readTheTextFile() : 
+        userInfo = []
+       
+        with open("user.txt","r") as file:
+            for line in file:
+               userName ,password = line.split(':')
+               userInfo.append([userName,password.strip()]) 
+               
+        return userInfo
+               
+def appendTheTextFile(userName,password):
+    
+    with open("user.txt","a") as file:
+        file.write(f'{userName}:{password}\n')
 
-userInfo = [
-    ['sarah','123'],
-    ['amir','456'],
-    ['sogol','789']
-]
+def writeTheTextFile(userinfo):
+    
+    with open("user.txt","w") as file:
+        for user in userinfo:
+            file.write(f'{user[0]}:{user[1]}\n')
 
-file = open("user.txt")
-
+userInfo = readTheTextFile()
 
 #welcomo
 #1: sign up
@@ -61,7 +75,10 @@ while(True):
                 print('Password created!')
             
             if password2 == password:
-                userInfo.append([username,password])          
+                userInfo.append([username,password]) 
+        
+                appendTheTextFile(username,password)    
+                         
                 
         case '2':
             for x in range(3):
@@ -84,16 +101,21 @@ while(True):
                             newPassword = checkValidPassword()
 
                             userInfo[loginPassword] = (loginUser,newPassword)
+                            
+                            writeTheTextFile(userInfo)
                         
                             print('New password is set')
-                         break
-                         
+                                    
                 if foundUser == False:
                     print('password or username is invalid! Please try again.')
+                else:
+                    break          
                                
         case '3':  
-            print(file.read())
-             
+             for user in userInfo:
+                    print(f'{user[0]} : {user[1]}')
+            #print(file.read())
+            
         case '4':
             #exit
             break        
