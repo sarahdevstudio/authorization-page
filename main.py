@@ -2,6 +2,9 @@ import re
 
 #Username and password authorization
 
+#================================ 
+#rules for making the password         
+#================================   
 def checkValidPassword():
     try:
         for i in range(3):
@@ -19,7 +22,9 @@ def checkValidPassword():
     except:
         print('Something went wrong in check password')
   
-              
+#================================ 
+#read text file and set use info         
+#================================                 
 def readTheTextFile() :
     userInfo = []
     try:
@@ -31,14 +36,20 @@ def readTheTextFile() :
         print("Something went wrong when opening the file")  
        
     return userInfo
-               
+
+#================================ 
+#add information to the text file           
+#================================                  
 def appendTheTextFile(userName,password):
     try:
         with open("user.txt","a") as file:
             file.write(f'\n{userName}:{password}')
     except:
-        print('Something went wrong in add to file')            
-
+        print('Something went wrong in add to file')    
+                
+#================================ 
+#write the list of the usern info        
+#================================   
 def writeTheTextFile(userinfo):
     try:    
         with open("user.txt","w") as file:
@@ -49,11 +60,14 @@ def writeTheTextFile(userinfo):
         
 userInfo = readTheTextFile()
 
+#================================ 
 #welcomo
 #1: sign up
 #2: login
 #3: list of user
 #4: Exit
+#================================  
+
 print('\t\t\t\t\tWelcome To My Application')
 
 while(True):
@@ -62,6 +76,10 @@ while(True):
         options = input('1.Sign up\n2.Login \n3.Show the List of User\n4.Exit\nChose one of the numbers:')
         
         match options:
+            
+            #================================ 
+            #sign up          
+            #================================  
             case '1':  
 
                 username = input('Please create your Username: ')    
@@ -87,49 +105,57 @@ while(True):
                         userInfo.append([username,password]) 
                   
                         appendTheTextFile(username,password)    
-                          
+                        
+            #================================ 
+            #login and change password          
+            #================================              
             case '2':
                 for x in range(3):
                     loginUser = input('Username: ')
                     loginPassword = input('Password: ')
                     
                     foundUser = False
-                    
-                    for user in userInfo:
+                    userIndex = 0
+                    for i,user in enumerate(userInfo):
                         if user[0] == loginUser and user[1] == loginPassword:
                             print('successful!')
                             foundUser = True
-                            
-                            isChangePassword = input('would you like to change the password?(Y/N): ')
+                            userIndex = i
+                            isChangePassword = input('would you like to change the password?(Y): ')
                             
 
-                            if isChangePassword == 'N':
-                                    break
-                            else:
-                                
+                            if isChangePassword == 'Y':
+                                   
                                 newPassword = checkValidPassword()
 
-
-                                #userInfo[loginPassword] = (loginUser,newPassword)
-                                userInfo[0] = (loginUser,newPassword)
+                                userInfo[userIndex][1] = newPassword
                                 
                                 writeTheTextFile(userInfo)
-                            
+
                                 print('New password is set')
-                                        
+                            break    
+                               
                     if foundUser == False:
                         print('password or username is invalid! Please try again.')
                     else:
                         break          
-                                
+                    
+            #================================ 
+            #list of the users          
+            #================================                      
             case '3':  
                 for user in userInfo:
                         print(f'{user[0]} : {user[1]}')
-                
+            
+            #================================ 
+            #exit          
+            #================================     
             case '4':
-                #exit
                 break        
-                
+            
+            #================================ 
+            #error massage        
+            #================================      
             case _:
                 print('your answer is invalid')
     except:
